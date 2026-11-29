@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-11-29
+
 ### Added
+- README rewritten; reference material moved to `docs/`.
+- **Telegram notifications** (optional, `TELEGRAM_BOT_TOKEN`): price alerts and Auto-sell reports are also sent to a private chat the user connects under Pro → Price alerts with a one-time link. `TelegramLink` model (migration `20261129144734_telegram_link`, additive only). Not yet tried against a live bot.
+- **Auto-sell now reports** to the notification centre when it switches itself off or starts a run, with the outcome. Before this only price alerts wrote notifications.
 - **My cards** (Home tab): connect a bank and see card balances and recent payments. Read-only by contract — the integration has no way to move money, and never asks for a bank login, PIN, SMS code or card number. Card numbers are stored and shown masked. Disconnecting deletes the token and everything read with it. Transactions are purged after `BANKS_RETENTION_DAYS` (default 90).
 - **Monobank** via the official personal API (`api.monobank.ua`), behind `BANKS_MONOBANK_ENABLED` (off by default). Bank credentials are encrypted at rest with the same AES-256-GCM helper as the Binance key and are never returned to the browser.
 - Bank provider interface (`src/lib/banks/types.ts`) so a Monobank personal token can be swapped for Corporate access, or another bank added, without touching the models, routes or screens.

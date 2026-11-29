@@ -160,6 +160,7 @@ model User {
   payoutAddresses PayoutAddress[]
   priceAlerts     PriceAlert[]
   notifications   Notification[]
+  telegram        TelegramLink?
 }
 
 /// A Solana wallet whose owner proved control by signing a challenge. Any
@@ -576,4 +577,26 @@ model Notification {
 
   @@index([userId, createdAt])
   @@index([userId, readAt])
+}
+
+/// The Telegram chat an account's notifications are also sent to.
+///
+/// chatId is null until the user presses Start with the one-time code, of
+/// which only the SHA-256 is stored.
+model TelegramLink {
+  userId String @id
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  chatId   String?
+  chatName String?
+  linkedAt DateTime?
+
+  codeHash      String?   @unique
+  codeExpiresAt DateTime?
+
+  /// Why the latest delivery failed, scrubbed -- safe to render.
+  lastError String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

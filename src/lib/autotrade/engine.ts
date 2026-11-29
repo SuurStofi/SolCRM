@@ -16,6 +16,8 @@ import {
 } from '../binance/convert';
 import { getMyPayMethods, postSellAd } from '../binance/c2c';
 import { checkMerchantStatus, canPublishAds } from './merchant';
+import { notify } from '../alerts/notify';
+import { runReport } from './report';
 import { provablyNotExecuted } from '../binance/withdraw';
 import { compareDecimal, floorToStep } from '../decimal';
 import { claimRun, getConfig, patchRun, recordCheck, requireRun, transitionRun } from './store';
@@ -199,6 +201,7 @@ export async function checkUser(userId: string): Promise<CheckResult> {
   const creds = await loadBinanceCredentials(userId);
   if (!creds) {
     await disableWith(userId, 'Switched off: no Binance API key is linked.');
+    await report(userId, 'Auto-sell switched off', 'No Binance API key is linked. Nothing was converted.');
     return { kind: 'blocked', message: 'No Binance API key is linked.' };
   }
 
@@ -209,6 +212,7 @@ export async function checkUser(userId: string): Promise<CheckResult> {
       const message = error instanceof Error ? error.message : String(error);
       // Off rather than retried every minute: none of these fix themselves.
       await disableWith(userId, `Switched off — ${note}, but: ${message}`);
+      await report(userId, 'Auto-sell switched off', `${note}, but: ${message}`);
       return { kind: 'blocked' as const, message };
     }
 
@@ -224,9 +228,32 @@ export async function checkUser(userId: string): Promise<CheckResult> {
     if (!run) return { kind: 'disabled' as const };
 
     await recordCheck(userId, `Started: ${note}. Autotrade is now off until you re-arm it.`);
-    await executeConvert(userId, run.id);
+    try {
+      await executeConvert(userId, run.id);
+    } finally {
+      // Also on a throw: money may have moved, which is when it matters most.
+      const latest = await requireRun(userId, run.id).catch(() => null);
+      if (latest) {
+        const { title, body } = runReport(latest);
+        await report(userId, title, body);
+      }
+    }
     return { kind: 'started' as const, runId: run.id, message: note };
   });
+}
+
+/** Tell the user what Auto-sell did. Never lets that break the check. */
+async function report(userId: string, title: string, body: string) {
+  try {
+    await notify(userId, {
+      type: 'autotrade',
+      title,
+      body: redact(body),
+      link: '/app#pro/auto-sell',
+    });
+  } catch (error) {
+    safeLog.warn(`[autotrade] could not notify ${userId}: ${redact(error)}`);
+  }
 }
 
 async function disableWith(userId: string, text: string) {

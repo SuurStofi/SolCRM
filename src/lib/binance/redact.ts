@@ -20,6 +20,8 @@ const PATTERNS: Array<[RegExp, string]> = [
   [/([?&]signature=)[A-Fa-f0-9]+/g, '$1<redacted>'],
   // apiKey / secret / token in JSON or query form
   [/(["']?(?:api[-_]?key|secret[-_]?key|secretKey|apiSecret|token)["']?\s*[:=]\s*["']?)([A-Za-z0-9\-_]{8,})/gi, '$1<redacted>'],
+  // Telegram bot token, which sits in the request path
+  [/\b(bot)?\d{6,}:[A-Za-z0-9_-]{30,}/g, '$1<redacted:telegram>'],
   // Bare 64-char Binance-style keys appearing anywhere
   [/\b[A-Za-z0-9]{64}\b/g, '<redacted:64>'],
 ];

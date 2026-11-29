@@ -5,7 +5,7 @@ personal-use tool, not a service: one deployment serves its owner, and there is
 no multi-tenant plane, no admin, no support console.
 
 This document covers the boundaries and the data flow. The file tree lives in
-[README.md](README.md#layout) and the release history in
+[docs/development.md](docs/development.md#layout) and the release history in
 [CHANGELOG.md](CHANGELOG.md).
 
 **At a glance**
@@ -14,11 +14,11 @@ This document covers the boundaries and the data flow. The file tree lives in
 |---|---|
 | Stack | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v4 |
 | Database | SQLite via Prisma 7 with the better-sqlite3 driver adapter |
-| Models | 19 |
-| API routes | 38, all server-only |
+| Models | 20 |
+| API routes | 39, all server-only |
 | Server-only modules | 36 under `src/lib` |
 | Client components | 28 under `src/components` |
-| Tests | 44 unit (Node's runner) + 17 end-to-end (Playwright; 2 skip off-target viewports) |
+| Tests | 49 unit (Node's runner) + 17 end-to-end (Playwright; 2 skip off-target viewports) |
 | Deployment | pm2 behind nginx on a single host, `127.0.0.1:8137` |
 | Android | Capacitor shell around the deployed site |
 
@@ -113,7 +113,7 @@ first.
 
 ## Data model
 
-19 models, grouped by what they are for:
+20 models, grouped by what they are for:
 
 | Group | Models | Notes |
 |---|---|---|
@@ -125,7 +125,7 @@ first.
 | Auto-sell | `AutoTradeConfig`, `AutoTradeRun`, `AutoTradeEvent` | Needs merchant status |
 | Banks | `BankConnection`, `BankAccount`, `BankTransaction` | Read-only; purged after `BANKS_RETENTION_DAYS` |
 | PayPal | `PayoutAddress` | Deliberately not a `Wallet` — nobody proved control of it, so it can never sign in |
-| Alerts | `PriceAlert`, `Notification` | Max 10 active alerts per account |
+| Alerts | `PriceAlert`, `Notification`, `TelegramLink` | Max 10 active alerts per account |
 
 State machines are append-only: `*Flow` holds current state,
 `*Event` holds the history. Transitions use compare-and-set, so two concurrent
@@ -140,9 +140,10 @@ requests cannot both advance the same run.
 | Solana RPC | balances, SPL tokens, submitting | Public endpoints 403 any request with an `Origin`, hence the server proxy |
 | BestChange | dealer rates | Partner key; rates are FROM-per-TO and arrive unsorted |
 | Monobank | card balances, statements | `X-Token`; **1 request per 60s**; max 31 days + 1 hour per statement |
+| Telegram Bot API | notifications (optional) | `getUpdates` for linking, so no webhook; dedicated bot |
 | PrivatBank AutoClient | business account statements | `id`/`token` headers, `DD-MM-YYYY`, cp1251. Business accounts only — no personal-card API exists |
 
-Full measurements are in [README.md](README.md#verified-api-constraints).
+Full measurements are in [docs/binance-api.md](docs/binance-api.md).
 These were checked against first-party documentation and live responses, not
 assumed; where a vendor's own docs were wrong or silent, the README says which.
 
@@ -165,7 +166,7 @@ assumed; where a vendor's own docs were wrong or silent, the README says which.
 
 ## Testing
 
-`npm test` — 44 unit tests on Node's built-in runner, no extra framework. They
+`npm test` — 49 unit tests on Node's built-in runner, no extra framework. They
 cover the places where a quiet mistake produces a wrong number rather than a
 crash: money conversion in all three shapes the providers send, total-balance
 rules, bank response parsing against mocked payloads, merchant-status
@@ -210,10 +211,8 @@ centre · Android APK with Seed Vault signing.
    actual Seed Vault signature are untested — no physical Seeker was involved
    in building the APK. This is the highest-value next step because it
    validates work already shipped.
-2. **Finish the notification channels.** The sender interface exists and the
-   in-app bell works; web push is a deliberate no-op until per-device
-   subscriptions are stored. Telegram would be a new sender, not an edit to
-   every caller.
+2. **Finish the notification channels.** The in-app bell and Telegram work;
+   web push is a deliberate no-op until per-device subscriptions are stored.
 3. **Verify Privat24 response parsing against a live business account.** The
    adapter follows the published shape but has never seen a real response.
 4. **Exercise the C2C ad endpoints with a real merchant account.**
@@ -245,4 +244,5 @@ Listed so nobody mistakes "implemented" for "proven":
 - Privat24 response parsing against a live account.
 - PayPal/PYUSD end-to-end send with real funds.
 - Binance merchant status against a real merchant account.
+- Telegram linking and delivery against a live bot.
 - Wallet connect inside Phantom's in-app browser.

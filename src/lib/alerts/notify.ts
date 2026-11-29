@@ -2,6 +2,9 @@ import 'server-only';
 
 import { prisma } from '../db';
 import { safeLog, redact } from '../binance/redact';
+import { botToken } from '../telegram/client';
+import { deliver } from '../telegram/link';
+import { formatMessage } from '../telegram/protocol';
 
 /**
  * Telling the user something happened.
@@ -46,7 +49,16 @@ const webPushSender: NotificationSender = {
   },
 };
 
-const SENDERS: NotificationSender[] = [webPushSender];
+/** Telegram, for accounts that connected a chat. See telegram/link.ts. */
+const telegramSender: NotificationSender = {
+  name: 'telegram',
+  isConfigured: () => botToken() !== null,
+  async send(userId, notification) {
+    await deliver(userId, formatMessage(notification));
+  },
+};
+
+const SENDERS: NotificationSender[] = [webPushSender, telegramSender];
 
 /**
  * Record a notification and attempt every configured channel.

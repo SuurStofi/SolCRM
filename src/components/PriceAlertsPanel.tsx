@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Panel, SectionLabel, Row, ErrorNote, Spinner, Chip, EmptyRow, RefreshButton } from './ui';
 import { CRYPTO_OPTIONS, fetchJson, onMount } from './market-ui';
+import { TelegramLinkCard } from './TelegramLinkCard';
 
 interface AlertList {
   alerts: Alert[];
@@ -232,6 +233,8 @@ export function PriceAlertsPanel() {
             </button>
           </div>
         </div>
+
+        <TelegramLinkCard />
 
         <div>
           <SectionLabel>Your alerts</SectionLabel>
