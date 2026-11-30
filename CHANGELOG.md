@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.3.1 — 2026-11-30
+
+Design pass on the landing page and the workspace. No API, database or behaviour changes.
+
+### Changed
+- **Fewer labels.** Removed the small uppercase eyebrows ("Your Solana workspace", "A look inside", "Less noise, more control", "A familiar way in", "Good to know", "Welcome to SolCRM"), the hero subtitle and "No password needed" note, the "Illustrative preview · not live balances" caption, the 01/02/03 step badges on the landing and sign-in pages, and the "Everything in one place" filler after each workspace tab hint.
+- **Official brand logos.** Solana, Phantom, Binance, BestChange and PayPal now show their real marks instead of Unicode stand-ins (◎ ◕ ▧ ⇄) and hand-drawn icons: in the landing's "connected to your tools" strip, on the My wallet, My Binance, PayPal and Dealer panels, and in the Total balance activity feed. Files live in `public/brands/`; `BrandLogo` (`src/components/BrandLogo.tsx`) renders them. The BestChange mark is a 96 px raster because no vector could be fetched.
+- **Livelier background.** The aurora gradient drifts further and faster (16–22 s cycles instead of 24–32 s) and slowly shifts in hue and brightness. Visitors with reduced motion enabled still get a static background.
+
+### Fixed
+- The workspace background stopped at the edges of the 1200 px content column, leaving hard vertical cut-offs on wide screens. It is now pinned to the viewport.
+
 ## 0.3.0 — 2026-11-29
 
 ### Added
