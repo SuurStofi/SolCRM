@@ -109,12 +109,8 @@ function Tabs() {
     <>
       <div className="workspace-heading">
         <div>
-          <span className="eyebrow">YOUR SOLANA WORKSPACE</span>
           <h1>{TABS.find((tab) => tab.id === active)?.label}</h1>
-          <p>
-            {TABS.find((tab) => tab.id === active)?.hint}. Everything in one
-            place.
-          </p>
+          <p>{TABS.find((tab) => tab.id === active)?.hint}</p>
         </div>
         <span className="workspace-status">
           <i /> Solana mainnet
@@ -868,7 +864,6 @@ function SignIn() {
   return (
     <div className="signin-layout">
       <div className="signin-intro">
-        <span className="eyebrow">WELCOME TO SOLCRM</span>
         <h1>
           Your wallet.
           <br />
@@ -880,13 +875,13 @@ function SignIn() {
         </p>
         <ul>
           <li>
-            <span>01</span> Connect Phantom or a compatible Solana wallet
+            Connect Phantom or a compatible Solana wallet
           </li>
           <li>
-            <span>02</span> Sign a message to confirm it’s you
+            Sign a message to confirm it’s you
           </li>
           <li>
-            <span>03</span> Explore your wallet and exchange tools
+            Explore your wallet and exchange tools
           </li>
         </ul>
         <Link href="/#how-it-works" className="text-link">

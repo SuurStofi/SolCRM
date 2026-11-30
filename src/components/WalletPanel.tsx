@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandLogo } from './BrandLogo';
 import { useCallback, useEffect, useState } from 'react';
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
@@ -257,12 +258,5 @@ function EmptyState() {
 }
 
 function SolanaMark() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-4 w-4">
-      <path
-        d="M6 8.5h11L15 6H4l2 2.5ZM6 15.5h11L15 18H4l2-2.5ZM18 12H7l2-2.5h11L18 12Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
+  return <BrandLogo brand="solana" />;
 }

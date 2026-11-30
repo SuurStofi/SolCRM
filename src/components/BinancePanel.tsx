@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandLogo } from './BrandLogo';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Panel,
@@ -329,12 +330,5 @@ export function BinancePanel() {
 }
 
 function BinanceMark() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-4 w-4">
-      <path
-        d="m12 3 2.6 2.6L12 8.2 9.4 5.6 12 3ZM6.6 8.4 9.2 11l-2.6 2.6L4 11l2.6-2.6ZM17.4 8.4 20 11l-2.6 2.6L14.8 11l2.6-2.6ZM12 9.4 14.6 12 12 14.6 9.4 12 12 9.4ZM12 15.8l2.6 2.6L12 21l-2.6-2.6 2.6-2.6Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
+  return <BrandLogo brand="binance" />;
 }

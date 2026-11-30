@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandLogo } from './BrandLogo';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Panel,
@@ -187,7 +188,7 @@ export function ExchangePanel() {
     <Panel
       title="Dealer"
       subtitle={`${side === 'sell' ? 'Sell' : 'Buy'} ${cryptoLabel(crypto)} · e-money, bank accounts and cards · via BestChange`}
-      icon={<SwapMark />}
+      icon={<BrandLogo brand="bestchange" />}
       action={configured ? <RefreshButton onClick={() => void load()} loading={loading} /> : undefined}
     >
       <div className="space-y-5">

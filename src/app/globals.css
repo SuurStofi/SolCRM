@@ -360,12 +360,10 @@ textarea:focus {
 @keyframes aurora-breathe {
   0%,
   100% {
-    opacity: 0.85;
-    filter: hue-rotate(0deg);
+    filter: hue-rotate(0deg) brightness(1);
   }
   50% {
-    opacity: 1;
-    filter: hue-rotate(-18deg);
+    filter: hue-rotate(-18deg) brightness(1.18);
   }
 }
 .preview-wrap {
@@ -1490,6 +1488,12 @@ textarea:focus {
   }
 }
 
+.brand-logo {
+  display: inline-block;
+  object-fit: contain;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
 .brand-mark {
   object-fit: contain;
   border-radius: 9px;
@@ -1498,10 +1502,14 @@ textarea:focus {
   position: relative;
   isolation: isolate;
 }
+/* Pinned to the viewport so the light reaches the screen edges instead of
+   stopping at the 1200px content column. */
 .workspace-aurora {
+  position: fixed;
   z-index: -1;
   inset: 0;
   opacity: 0.25;
+  mask-image: none;
 }
 .workspace-aurora div {
   filter: blur(55px);

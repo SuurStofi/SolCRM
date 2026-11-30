@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandLogo } from './BrandLogo';
 import { useCallback, useEffect, useState } from 'react';
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import QRCode from 'qrcode';
@@ -477,20 +478,5 @@ export function PayPalPanel() {
 }
 
 function PayPalMark() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-4 w-4">
-      <path
-        d="M7 19 9 5h5.5a3.5 3.5 0 0 1 0 7H10l-1 7H7Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M11 15h3.5a3.5 3.5 0 0 0 3.45-4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <BrandLogo brand="paypal" />;
 }

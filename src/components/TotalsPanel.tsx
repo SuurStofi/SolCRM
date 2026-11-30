@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { BrandLogo } from './BrandLogo';
 import { useWalletSnapshot } from './WalletSnapshotProvider';
 import { Panel, SectionLabel, Row, ErrorNote, Spinner, Chip, EmptyRow, RefreshButton } from './ui';
 
@@ -311,11 +312,11 @@ export function TotalsPanel() {
 }
 
 /** One glyph per source, so a row's origin reads at a glance. */
-const SOURCE_ICONS: Record<ActivityItem['source'], string> = {
-  wallet: '◎',
-  binance: '◆',
+const SOURCE_ICONS: Record<ActivityItem['source'], ReactNode> = {
+  wallet: <BrandLogo brand="solana" size={14} />,
+  binance: <BrandLogo brand="binance" size={14} />,
   bank: '■',
-  paypal: '●',
+  paypal: <BrandLogo brand="paypal" size={14} />,
   p2p: '▲',
 };
 
