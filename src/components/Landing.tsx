@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -31,6 +32,13 @@ const features = [
     href: "/app#compare",
   },
 ];
+// Official marks, served from public/brands. Names stay next to each logo.
+const brands = [
+  { name: "Solana", logo: "/brands/solana.svg" },
+  { name: "Phantom", logo: "/brands/phantom.svg" },
+  { name: "Binance", logo: "/brands/binance.svg" },
+  { name: "BestChange", logo: "/brands/bestchange.png" },
+];
 export function Landing() {
   const router = useRouter();
   useEffect(() => {
@@ -44,19 +52,11 @@ export function Landing() {
       <section className="hero" aria-labelledby="hero-title">
         <Aurora />
         <div className="hero-content">
-          <span className="eyebrow">
-            <i /> YOUR SOLANA WORKSPACE
-          </span>
           <h1 id="hero-title">
             All your moves.
             <br />
             <span>One calm place.</span>
           </h1>
-          <p>
-            Your wallet, your exchange, your next trade.
-            <br className="desktop-break" /> Bring your Solana workflow together
-            with SolCRM.
-          </p>
           <div className="hero-actions">
             <Link href="/app" className="button">
               Enter your workspace <Arrow />
@@ -65,25 +65,23 @@ export function Landing() {
               See how it works <span>↘</span>
             </a>
           </div>
-          <div className="hero-note">
-            <span>◇</span> Sign in with your wallet. No password needed.
-          </div>
         </div>
         <WorkspacePreview />
         <div className="ecosystem-strip">
           <span>ONE WORKSPACE. CONNECTED TO YOUR TOOLS.</span>
           <div>
-            <b>◎ Solana</b>
-            <b>◕ Phantom</b>
-            <b>▧ Binance</b>
-            <b>⇄ BestChange</b>
+            {brands.map((b) => (
+              <b key={b.name}>
+                <Image src={b.logo} alt="" width={22} height={22} />
+                {b.name}
+              </b>
+            ))}
           </div>
         </div>
       </section>
       <section id="features" className="landing-section">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">LESS NOISE, MORE CONTROL</span>
             <h2>
               Everything you need.
               <br />
@@ -114,7 +112,6 @@ export function Landing() {
       </section>
       <section id="how-it-works" className="landing-section how-section">
         <div>
-          <span className="eyebrow">A FAMILIAR WAY IN</span>
           <h2>
             Your wallet is
             <br />
@@ -142,9 +139,8 @@ export function Landing() {
               "Make yourself at home",
               "Check your wallet, link your own Binance account, and choose the tools you need.",
             ],
-          ].map(([title, text], i) => (
+          ].map(([title, text]) => (
             <li key={title}>
-              <span>0{i + 1}</span>
               <div>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -155,7 +151,6 @@ export function Landing() {
       </section>
       <section id="faq" className="landing-section faq-section">
         <div>
-          <span className="eyebrow">GOOD TO KNOW</span>
           <h2>
             A little clarity
             <br />
@@ -210,12 +205,6 @@ export function Landing() {
 function WorkspacePreview() {
   return (
     <div className="preview-wrap">
-      <div className="preview-caption">
-        <span>
-          <i /> A LOOK INSIDE
-        </span>
-        <span>Illustrative preview · not live balances</span>
-      </div>
       <div className="workspace-preview">
         <aside>
           <div className="preview-brand">

@@ -275,12 +275,14 @@ textarea:focus {
   pointer-events: none;
   opacity: 0.85;
   mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  animation: aurora-breathe 12s ease-in-out infinite;
 }
 .aurora div {
   position: absolute;
   border-radius: 48% 65% 35% 55% / 65% 40% 60% 35%;
   filter: blur(48px);
-  animation: aurora-flow 24s ease-in-out infinite alternate;
+  animation: aurora-flow 16s ease-in-out infinite alternate;
+  will-change: translate, rotate, scale;
 }
 .aurora div:nth-child(1) {
   width: 36%;
@@ -313,8 +315,8 @@ textarea:focus {
     transparent 82%
   );
   transform: rotate(22deg);
-  animation-delay: -9s;
-  animation-duration: 29s;
+  animation-delay: -6s;
+  animation-duration: 19s;
 }
 .aurora div:nth-child(3) {
   width: 70%;
@@ -329,24 +331,41 @@ textarea:focus {
     transparent 75%
   );
   opacity: 0.65;
-  animation-delay: -16s;
-  animation-duration: 32s;
+  animation-delay: -11s;
+  animation-duration: 22s;
 }
 @keyframes aurora-flow {
   0% {
     translate: 0 0;
-    rotate: -8deg;
+    rotate: -10deg;
     scale: 1;
   }
-  50% {
-    translate: 30px -25px;
-    rotate: 4deg;
-    scale: 1.08 0.95;
+  33% {
+    translate: 9% -7%;
+    rotate: 6deg;
+    scale: 1.18 0.92;
+  }
+  66% {
+    translate: -5% 9%;
+    rotate: 16deg;
+    scale: 0.92 1.15;
   }
   100% {
-    translate: 45px 35px;
-    rotate: 12deg;
-    scale: 0.97 1.08;
+    translate: 12% 5%;
+    rotate: -4deg;
+    scale: 1.1 1.05;
+  }
+}
+/* Slow brightness and hue drift on the whole light field. */
+@keyframes aurora-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    filter: hue-rotate(-18deg);
   }
 }
 .preview-wrap {
@@ -589,8 +608,17 @@ textarea:focus {
   color: #c4b8d3;
 }
 .ecosystem-strip b {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: 16px;
   font-weight: 500;
+}
+.ecosystem-strip img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 5px;
 }
 .landing-section {
   max-width: 1136px;
